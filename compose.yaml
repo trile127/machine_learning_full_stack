@@ -1,0 +1,250 @@
+name: fleetwatch
+
+x-runtime: &runtime
+  image: fleetwatch:1.0.0
+  build:
+    context: .
+    dockerfile: deploy/Dockerfile
+    target: runtime
+  init: true
+  read_only: true
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  tmpfs:
+    - /tmp:mode=1777,size=512m
+  pids_limit: 256
+  logging:
+    driver: local
+    options:
+      max-size: 10m
+      max-file: "3"
+
+x-airflow: &airflow
+  image: fleetwatch-airflow:3.4.1
+  build:
+    context: .
+    dockerfile: deploy/Dockerfile
+    target: airflow
+  restart: unless-stopped
+  security_opt: [no-new-privileges:true]
+  environment: &airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__PARALLELISM: "3"
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+    AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
+    AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-api:8080/execution/
+    AIRFLOW__CORE__FERNET_KEY_CMD: cat /run/secrets/airflow_fernet
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN_CMD: cat /run/secrets/airflow_conn
+    AIRFLOW__API__SECRET_KEY_CMD: cat /run/secrets/airflow_api
+    AIRFLOW__API_AUTH__JWT_SECRET_CMD: cat /run/secrets/airflow_jwt
+    AIRFLOW__API__WORKERS: "2"
+    AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: "true"
+    AIRFLOW__DAG_PROCESSOR__REFRESH_INTERVAL: "20"
+    AIRFLOW__CORE__DEFAULT_TIMEZONE: utc
+    MLFLOW_TRACKING_URI: http://mlflow:5000
+    MLFLOW_PORT: "${MLFLOW_PORT:-5001}"
+    PYTHONNOUSERSITE: "1"
+  secrets: [airflow_fernet, airflow_conn, airflow_api, airflow_jwt]
+  networks: [orchestration]
+  volumes: &airflow-volumes
+    - airflow-logs:/opt/airflow/logs
+    - ./dags:/opt/airflow/dags:ro
+  depends_on:
+    airflow-init:
+      condition: service_completed_successfully
+  logging:
+    driver: local
+    options:
+      max-size: 10m
+      max-file: "3"
+
+services:
+  db:
+    image: postgres:17-bookworm@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres
+    secrets: [postgres, mlflow]
+    volumes:
+      - database:/var/lib/postgresql/data
+      - ./deploy/init.sql:/docker-entrypoint-initdb.d/01-mlflow.sql:ro
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "mlflow", "-d", "mlflow"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+    stop_grace_period: 45s
+
+  mlflow-db-init:
+    <<: *runtime
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: ["python", "deploy/serve.py", "--sync-db"]
+    environment:
+      MLFLOW_DB_PASSWORD: "${MLFLOW_DB_PASSWORD:-}"
+    secrets: [postgres, mlflow]
+    networks: [backend]
+
+  mlflow:
+    <<: *runtime
+    command: ["python", "deploy/serve.py"]
+    depends_on:
+      mlflow-db-init:
+        condition: service_completed_successfully
+    environment:
+      MLFLOW_DB_PASSWORD: "${MLFLOW_DB_PASSWORD:-}"
+      MLFLOW_ADMIN_PASSWORD: "${MLFLOW_ADMIN_PASSWORD:-}"
+    restart: unless-stopped
+    stop_grace_period: 30s
+    ports:
+      - "127.0.0.1:${MLFLOW_PORT:-5001}:5000"
+    secrets: [mlflow]
+    volumes:
+      - artifacts:/artifacts
+    networks: [backend, tracking]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=4)"]
+      interval: 10s
+      start_period: 30s
+      retries: 10
+      timeout: 6s
+
+  airflow-db:
+    image: postgres:17-bookworm@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_DB: airflow
+      POSTGRES_PASSWORD_FILE: /run/secrets/airflow_db
+    networks: [orchestration]
+    secrets: [airflow_db]
+    volumes:
+      - airflow-database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "airflow", "-d", "airflow"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+
+  airflow-init:
+    <<: *airflow
+    environment:
+      <<: *airflow-env
+      AIRFLOW_ADMIN_PASSWORD: "${AIRFLOW_ADMIN_PASSWORD:-}"
+    restart: "no"
+    depends_on:
+      airflow-db:
+        condition: service_healthy
+    secrets: [airflow_fernet, airflow_conn, airflow_api, airflow_jwt, airflow_admin]
+    command:
+      - bash
+      - -ec
+      - |
+        airflow db migrate
+        if ! airflow users list --output json | python -c 'import sys,json; sys.exit(not any(u["username"]=="admin" for u in json.load(sys.stdin)))'; then
+          airflow users create --username admin --firstname FleetWatch --lastname Admin --role Admin --email admin@localhost.local --password="$${AIRFLOW_ADMIN_PASSWORD:-$$(cat /run/secrets/airflow_admin)}"
+        elif [ -n "$$AIRFLOW_ADMIN_PASSWORD" ]; then
+          airflow users reset-password --username admin --password="$$AIRFLOW_ADMIN_PASSWORD"
+        fi
+
+  airflow-api:
+    <<: *airflow
+    command: api-server
+    ports:
+      - "127.0.0.1:${AIRFLOW_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 10s
+      timeout: 6s
+      start_period: 45s
+      retries: 10
+
+  airflow-dag-processor:
+    <<: *airflow
+    command: dag-processor
+    healthcheck:
+      test: ["CMD-SHELL", "airflow jobs check --job-type DagProcessorJob --hostname \"$${HOSTNAME}\""]
+      interval: 30s
+      timeout: 15s
+      start_period: 40s
+      retries: 5
+
+  airflow-triggerer:
+    <<: *airflow
+    command: triggerer
+    healthcheck:
+      test: ["CMD-SHELL", "airflow jobs check --job-type TriggererJob --hostname \"$${HOSTNAME}\""]
+      interval: 30s
+      timeout: 15s
+      start_period: 40s
+      retries: 5
+
+  airflow-scheduler:
+    <<: *airflow
+    environment:
+      <<: *airflow-env
+      MLFLOW_ADMIN_PASSWORD: "${MLFLOW_ADMIN_PASSWORD:-}"
+    command: scheduler
+    networks: [orchestration, tracking]
+    depends_on:
+      airflow-api:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+    stop_grace_period: 90s
+    volumes:
+      - airflow-logs:/opt/airflow/logs
+      - ./dags:/opt/airflow/dags:ro
+      - ./data/cmapss:/app/data/cmapss:ro
+      - ./data/batches:/app/data/batches:ro
+      - ./results:/app/results
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8974/health"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 10
+
+  tests:
+    <<: *runtime
+    image: fleetwatch-checks:1.0.0
+    profiles: [checks]
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      target: checks
+    network_mode: none
+
+networks:
+  backend:
+    internal: true
+  tracking:
+  orchestration:
+
+volumes:
+  database:
+  artifacts:
+  airflow-database:
+  airflow-logs:
+
+secrets:
+  postgres:
+    file: ./deploy/.secrets/postgres
+  mlflow:
+    file: ./deploy/.secrets/mlflow
+  airflow_db:
+    file: ./deploy/.secrets/airflow_db
+  airflow_conn:
+    file: ./deploy/.secrets/airflow_conn
+  airflow_admin:
+    file: ./deploy/.secrets/airflow_admin
+  airflow_fernet:
+    file: ./deploy/.secrets/airflow_fernet
+  airflow_api:
+    file: ./deploy/.secrets/airflow_api
+  airflow_jwt:
+    file: ./deploy/.secrets/airflow_jwt

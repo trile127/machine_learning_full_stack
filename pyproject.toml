@@ -1,0 +1,21 @@
+[project]
+name = "fleetwatch"
+version = "1.0.0"
+description = "C-MAPSS engine failure prediction with Apache Airflow and MLflow"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mlflow==3.19.0",
+    "python-dotenv>=1,<2",
+    "joblib==1.6.0",
+    "matplotlib==3.11.2",
+    "numpy==2.5.5",
+    "pandas==3.1.2",
+    "scikit-learn==1.10.0",
+]
+
+[project.optional-dependencies]
+server = ["psycopg2-binary>=2.9.10,<3", "mlflow[auth]==3.19.0"]
+
+[tool.ruff]
+line-length = 100
+

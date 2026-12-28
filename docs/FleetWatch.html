@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FleetWatch | Interview practice</title>
+<style>
+:root{--ink:#153436;--pine:#026859;--soft:#506669;--line:#d3dfdc;--mint:#e1f3eb;--mono:Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;font:16px/1.52 "Segoe UI",Arial,sans-serif;background:#f6f8f5;color:var(--ink)}
+.wrap{width:min(1060px,92%);margin:auto}.row,.spread{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread{justify-content:space-between}
+button,select,summary,input{font:inherit;cursor:pointer}button,select{border:1px solid #b8cac6;border-radius:8px;padding:9px 15px;min-height:44px;background:white;font-size:14px;color:var(--ink);font-weight:600;max-width:100%}button:hover,select:hover{border-color:var(--pine);color:var(--pine)}:focus-visible{outline:3px solid #e99643;outline-offset:3px}
+button.primary{background:var(--pine);color:white;border-color:var(--pine)}button.primary:hover{background:#004d46}button.danger{color:#993913;background:#fff2e7;border-color:#dd977e}
+[hidden]{display:none!important}a{color:var(--pine);text-underline-offset:3px}p{margin:0 0 .85em}p:last-child{margin-bottom:0}h1,h2,h3{margin:0;line-height:1.22;letter-spacing:-.025em}
+h1{font:normal clamp(32px,4vw,45px)/1.14 Georgia,serif;letter-spacing:-.035em;margin:9px 0 12px}h2{font-size:22px;margin-bottom:12px}h3{font-size:18px;margin-bottom:7px}
+code,pre,.mono{font:.92em/1.52 var(--mono);overflow-wrap:anywhere}code{background:#eef3f1;padding:2px 4px;border-radius:4px}pre{white-space:pre-wrap;background:#17373b;color:#eefbf6;border-radius:8px;padding:15px 18px;line-height:1.65;margin:0 0 14px}
+header{color:#e5f3ed;background:#113336}header .wrap{padding:17px 0}.brand{font-weight:600;font-size:20px;letter-spacing:-.03em}.brand svg{width:34px;height:34px}header .mono{color:#b7d8ce;font-size:13px}
+nav{background:white;border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:32px}nav button{padding:16px 2px 13px;border:0;border-radius:0;border-bottom:3px solid transparent;color:var(--soft)}nav button[aria-current=page]{border-color:var(--pine);color:var(--pine)}nav b{font:13px var(--mono);color:#687f80;margin-right:6px}
+main{padding:32px 0 15px}.intro{max-width:825px;font-size:17px;color:var(--soft);margin-bottom:20px}.eyebrow{color:var(--pine);font:bold 12px/1.5 var(--mono);letter-spacing:.105em;text-transform:uppercase}
+.panel{padding:23px;background:white;border:1px solid var(--line);border-radius:14px;margin:18px 0}.panel>:last-child{margin-bottom:0}.note,.answer{background:var(--mint);padding:17px 20px;border-radius:10px;margin:16px 0}
+.soft{color:var(--soft);font-size:14px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.two .panel{margin:0}.space{margin-top:24px}
+.kick{background:#143c40;color:#f2f8f5;border:0;display:flex;align-items:center;gap:26px;justify-content:space-between}.kick .eyebrow{color:#94ddc4}.kick button{flex:none;border:0}.kick p{margin:6px 0 0;max-width:710px}
+hr{border:0;border-top:1px solid var(--line);margin:20px 0}.progress{display:flex;gap:4px;align-items:center}.progress i{display:block;height:7px;width:16px;border-radius:2px;background:#d7e5e1}.progress .done{background:var(--pine)}
+.day{display:grid;grid-template-columns:1fr 36px;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.day label{display:grid;place-items:center;align-self:start;min-height:40px}.day input{height:19px;width:19px;accent-color:var(--pine)}
+summary{list-style:none;position:relative;padding:8px 23px 8px 0;font-weight:600;font-size:16px;line-height:1.45}summary::-webkit-details-marker{display:none}summary::after{position:absolute;right:0;top:9px;content:"+";font:18px var(--mono);color:var(--pine)}details[open]>summary::after{content:"−"}.day summary{display:flex;gap:12px}.number{font:14px/1.65 var(--mono);color:var(--pine)}.instructions{font-size:15px;color:#344e51;padding:4px 0 3px 28px}.instructions b{color:var(--pine)}
+.flow,.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:18px}.flow div{border-top:3px solid #4a9684;padding:14px 0 6px}.flow p{font-size:15px}.flow h3{margin:6px 0 10px}
+ol,ul{padding-left:21px;margin:6px 0 12px}li+li{margin-top:8px}strong,b{font-weight:600}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:15px}th,td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--soft);font-size:13px}td:first-child{font-weight:600}tr:last-child td{border:0}.scroll{overflow-x:auto}
+footer{padding:18px 0 34px;margin-top:22px;border-top:1px solid var(--line);color:var(--soft);font-size:13px}
+#drill-head{padding-bottom:14px;border-bottom:1px solid var(--line)}.badge{display:inline-block;padding:6px 11px;border-radius:6px;background:var(--mint);font-size:13px;color:var(--pine);font-weight:600}.warning{background:#fff0e4;color:#963b14}
+#batch{display:grid;grid-template-columns:repeat(16,1fr);gap:6px;margin:22px 0 15px}.engine{text-align:center;padding:10px 1px;border-radius:8px;background:#f0f4f3;color:#516669;font:12px/1.6 var(--mono)}.engine b{display:block;font-size:14px}.engine.review{background:#c8ecdf;color:#075146}.engine.extra{background:#ffe0c8;color:#832f10}.engine span{display:block}
+.metrics>div{border-left:2px solid var(--line);padding-left:15px}.big{font-size:28px;font-weight:600;letter-spacing:-.035em;line-height:1.4}.answer h3{margin-top:10px}.question{font:normal clamp(24px,3vw,32px)/1.3 Georgia,serif;margin:22px 0 15px;max-width:830px}#timer{font:19px var(--mono)}#jump{width:min(420px,100%)}
+@media(max-width:900px){#batch{grid-template-columns:repeat(8,1fr)}.kick{align-items:flex-start;flex-direction:column;gap:13px}.two,.flow{grid-template-columns:1fr}.flow{gap:6px}.flow div{border-top-width:1px}}
+@media(max-width:650px){header .wrap{padding:12px 0}header .mono{font-size:11px}.brand{font-size:17px;gap:6px}.brand svg{width:27px;height:27px}nav .wrap{gap:0;justify-content:space-between}nav b{display:none}nav button{font-size:13px;padding:11px 1px 8px}main{padding:24px 0 8px}.panel{padding:16px}.intro{font-size:16px}.metrics{gap:6px}.metrics>div{padding-left:7px}.big{font-size:21px}.soft{font-size:13px}.note{padding:15px}.day{grid-template-columns:1fr 30px;gap:5px}.day summary{font-size:15px}.row{gap:8px}td,th{padding:9px 6px}#batch{grid-template-columns:repeat(4,1fr)}.question{margin-top:14px}h2{font-size:20px}.instructions{padding-left:0}#outcomes table{font-size:13px}}
+@media(max-width:370px){nav button{font-size:12px}header .mono{display:none}.metrics{grid-template-columns:1fr}.metrics>div{display:flex;align-items:center;gap:10px}}
+@media print{nav,button,footer,.day label,#clock-controls,#jump{display:none}main{padding:0}.panel{break-inside:avoid;padding:12px}.day{grid-template-columns:1fr}.two,.flow{display:block}.wrap{width:100%}body{font-size:11pt;background:white}.kick,header,.kick .eyebrow,header .mono{color:var(--ink);background:white}pre{background:white;color:var(--ink)}}
+
+p{max-width:72ch}.intro{max-width:68ch}.plain{max-width:790px;margin:0 auto}.plain h1{font-size:clamp(32px,4vw,41px)}
+button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+#queue{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.slot{background:#e1f3eb;padding:12px 2px;text-align:center;border-radius:8px;font-weight:600;color:#065c50}.slot.empty{background:#edf1ef;color:var(--soft);font-weight:400}.slot.extra{background:#ffeadb;color:#93320e}.simple{margin:15px 0 0;padding:12px 0;border-top:1px solid var(--line)}.simple summary{padding-bottom:10px}
+.panel p{font-size:16px}.panel p.soft{font-size:14px} .day{padding:8px 0}.instructions{font-size:16px}#week1,#week2{margin-top:12px}.airflow-step{font-size:16px;font-weight:600;margin:0 0 8px}.stack li{margin-bottom:10px}
+@media(max-width:550px){.panel p{font-size:15px}.plain h1{font-size:32px}.slot{font-size:14px}.day summary{font-size:16px}#queue{gap:5px}.progress i{width:12px}}
+</style></head>
+<body>
+<header><div class="wrap spread"><div class="brand row"><svg viewBox="0 0 36 36" aria-hidden="true" fill="none" stroke="#9dddc6" stroke-width="2.3"><circle cx="18" cy="18" r="16"/><circle cx="18" cy="18" r="3"/><path d="M18 12 Q22 9 21 5" transform="rotate(0 18 18)"/><path d="M18 12 Q22 9 21 5" transform="rotate(45 18 18)"/><path d="M18 12 Q22 9 21 5" transform="rotate(90 18 18)"/><path d="M18 12 Q22 9 21 5" transform="rotate(135 18 18)"/><path d="M18 12 Q22 9 21 5" transform="rotate(180 18 18)"/><path d="M18 12 Q22 9 21 5" transform="rotate(225 18 18)"/><path d="M18 12 Q22 9 21 5" transform="rotate(270 18 18)"/><path d="M18 12 Q22 9 21 5" transform="rotate(315 18 18)"/></svg>FleetWatch</div><span class="mono">Interview practice</span></div></header>
+<nav aria-label="Workbook sections"><div class="wrap">
+<button data-page="plan" aria-current="page"><b>01</b>Start here</button>
+<button data-page="build"><b>02</b>10 nights</button>
+<button data-page="airflow"><b>03</b>Airflow</button>
+<button data-page="practice"><b>04</b>Interview</button>
+</div></nav><main class="wrap"><div class="plain">
+<section id="plan">
+<div class="eyebrow">Your project &nbsp; / &nbsp; FleetWatch</div>
+<h1>Which engines should we check?</h1>
+<p class="intro">Imagine you look after 16 engines. Today your team has time to check four. You want an app that helps you pick which ones to check first.</p>
+<div class="panel">
+<h2>Try it yourself</h2>
+<p>A computer program gives each engine a score between 0 and 1. A higher score means more concern. You decide how high a score needs to be for an engine to go on the list. That number is the <b>cutoff</b>.</p>
+<p>Try lowering the cutoff from 0.70 to 0.30. What happens to the list?</p>
+<div class="row" id="choices">
+<button data-cut="70" aria-pressed="true">0.70 · Original</button>
+<button data-cut="30" aria-pressed="false">0.30 · Lower</button>
+<button data-cut="60" aria-pressed="false">0.60 · In between</button>
+</div>
+<div aria-live="polite"><h3 class="space" id="countEngines"></h3>
+<div id="queue"></div><p id="meaning"></p></div>
+<details class="simple"><summary>Why did the list change?</summary>
+<p>Engine E07 has a score of 0.56. That’s below 0.70, so the original rule leaves it off the list. It’s above 0.30, so the new rule adds it. The score stayed the same. Only your rule changed.</p>
+<p>The list is sorted by score. A second row means the team has more work than it can finish today.</p></details>
+<details class="simple"><summary>Which engines actually failed later?</summary>
+<p>E02, E05, E07 and E11. The original list caught three of those four. Lowering the cutoff to 0.30 caught all four, but it also added four false alarms.</p>
+<p>At 0.60 the team has four engines to check. One of those engines is E09, which never failed in the next 30 cycles. E07 is still missing. A list that fits the schedule can still miss a problem.</p></details>
+</div>
+<div class="panel"><h2>Where does Airflow fit?</h2>
+<p>Imagine doing this every morning. Open the file, check the scores, make two lists and compare them. <b>Airflow runs those steps for you</b> and shows where something went wrong.</p>
+<p>For example, if a score comes in as 1.5, Airflow can stop the job before anyone uses the bad list.</p>
+<div class="row"><button class="primary" data-page="build">See the 10-night plan →</button><button data-page="airflow">Try Airflow</button></div></div>
+<p class="soft">The 16 scores here are made up for practice. The project uses NASA’s simulated engine data. This is an interview exercise.</p>
+</section>
+<section id="build" hidden>
+<div class="eyebrow">Two weeks &nbsp; / &nbsp; One small goal each evening</div>
+<h1>Build it one step at a time.</h1>
+<p class="intro">Plan for about 90 minutes to two hours each night. Open just tonight’s step. Check it off once you can show that it works.</p>
+<div class="spread"><div class="row"><div class="progress" id="progress" aria-hidden="true"></div><b class="soft" id="count" aria-live="polite"></b></div><button data-page="airflow">Airflow instructions →</button></div>
+<div id="save" class="soft"></div>
+<div class="panel"><h2>Week 1 · Make a prediction</h2><div id="week1"></div></div>
+<div class="panel"><h2>Week 2 · Catch mistakes</h2><div id="week2"></div></div>
+<div class="panel"><h2>Where to get the data</h2>
+<p>Open <a href="https://www.nasa.gov/ames/intelligent-systems/pcoe/datasets/" target="_blank" rel="noopener">NASA’s data page</a>. Find section 6, “Turbofan Engine Degradation Simulation.” Download the <a href="https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip">ZIP file</a> and look inside for <code>train_FD001.txt</code>. You may need to open a second ZIP inside the first.</p>
+<p>Use that one file to start. It shows simulated engines running until they fail. Each line describes one engine during one round of operation, called a <b>cycle</b>. The <a href="https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data" target="_blank" rel="noopener">NASA description</a> explains the columns.</p>
+<details class="simple"><summary>How do I tell Python which rows are examples of danger?</summary><p>Suppose an engine fails at cycle 160. At cycle 140 it had 20 cycles left, so mark that row “yes.” At cycle 110 it had 50 cycles left, so mark that row “no.”</p><p>Mark “yes” when the engine has 0 to 30 cycles left, including the failure row. Hide the last cycle and the answer from the program when it makes a prediction. Otherwise you’re giving away the answer.</p></details>
+</div>
+<div class="note">Short on time? Show the results in a table. A working example that you understand is enough to start practicing.</div>
+</section>
+<section id="airflow" hidden>
+<div class="eyebrow">Airflow &nbsp; / &nbsp; MLflow</div>
+<h1>Train and compare five models.</h1>
+<p class="intro">Airflow runs separate training and testing tasks for each model. MLflow keeps the fitted models, settings and test predictions together so you can compare runs.</p>
+<div class="panel"><h2>Run the experiment</h2>
+<p>Start the Docker services as shown in <a href="../README.md">the README</a>. Run the commands on this page from the project folder in either Windows PowerShell or Ubuntu Bash. Keep the train, test and RUL files for FD001 through FD004 in <code>data/cmapss</code>.</p>
+<pre>docker compose exec airflow-api airflow dags trigger fleetwatch_training</pre>
+<p>Each individual model learns from one training file. The fifth learns from all four. Each model is scored on all four test sets. Open <code>comparison.html</code> in the results folder printed at the end of the run.</p>
+<details class="simple"><summary>How do I rerun just one model?</summary>
+<p>Open <b>fleetwatch_training</b> in Airflow. Click <b>Trigger</b> and select only FD002 in Training sets.</p>
+<p>Use <code>combined</code> for the pooled model. Every run creates a new folder and MLflow version.</p></details></div>
+<div class="panel"><h2>Read the test results</h2>
+<p>The engine table uses one prediction per engine, at its last observed cycle. The cycle table includes every reading. For a fair comparison, look at both models on the same test dataset.</p>
+<p><b>Recall</b> tells you how many of the engines near failure the model caught. <b>Precision</b> tells you how many of its warnings were correct.</p>
+<p>Run the following command if the <a href="http://127.0.0.1:5001" target="_blank" rel="noopener">MLflow dashboard</a> is offline. Open <b>FleetWatch</b> and expand the parent run to compare the models.</p>
+<pre>docker compose up -d --wait mlflow</pre>
+<p>Open the <a href="http://127.0.0.1:8080/dags/fleetwatch_training">Airflow training DAG</a> to inspect tasks and logs. The compare task links to the MLflow parent run.</p></div>
+<div class="panel"><h2>Practice with 16 made-up scores</h2>
+<p>In this separate exercise, Airflow checks each score and compares two review lists. The original rule flags three engines and the new one flags eight. The team can review four, so the decision is <b>HOLD</b>.</p>
+<p>Trigger <a href="http://127.0.0.1:8080/dags/fleetwatch_release">fleetwatch_release</a> with the default cutoff, then trigger it again with <code>cutoff</code> set to 0.60.</p>
+<p>At 0.60 the team has room for all four checks. The next step is to review outcomes.</p>
+<details class="simple"><summary>Practice handling failures</summary>
+<p>Trigger the practice DAG twice. Set <code>problem</code> to <code>temporary</code> first and then to <code>bad_score</code>.</p>
+<p>The first run retries a simulated timeout. The second stops on a score of 1.5. Look at both task histories in Airflow.</p></details>
+<p>To try a separate validation batch, follow the format of <code>data/batches/demo.json</code>. Save 16 scores in <code>data/batches/validation.json</code> and set <code>batch</code> to <code>validation</code>. Keep final test engines separate from cutoff selection.</p>
+</div><button data-page="practice" class="primary">Practice explaining it →</button>
+</section>
+
+<section id="practice" hidden>
+<div class="eyebrow">Interview practice</div>
+<h1>Say it out loud.</h1>
+<p class="intro">Try a short answer first, then check the example. You don’t have to memorize it. If you’re still building a part, say “I plan to” instead of “I built.”</p>
+<div class="panel">
+<div class="spread"><select id="jump" aria-label="Choose a question"></select><div class="row" id="clock-controls"><span id="timer" role="timer">01:00</span><button id="start">Start timer</button></div></div>
+<h2 class="question" id="question"></h2><p id="follow" class="soft"></p>
+<div class="spread"><button class="primary" id="reveal" aria-expanded="false" aria-controls="answer">Show example</button><div class="row"><button id="prev">← Previous</button><button id="next">Next →</button></div></div>
+<div class="answer" id="answer" hidden></div>
+</div>
+<div class="panel"><h2>Show them in three minutes</h2>
+<p><b>Minute 1.</b> Show the engine list. Explain why the team only has time to check four engines.</p>
+<p><b>Minute 2.</b> Show the two lists in Airflow. Explain why the new rule would give the team too much work.</p>
+<p><b>Minute 3.</b> Show the bad score and the step that caught it. Explain what you would fix and how you would check that it worked.</p>
+<p class="soft">Use your own results when describing your project. If you show this practice example, tell the interviewer the numbers are made up.</p></div>
+<details class="panel"><summary>A few words you may hear in the interview</summary>
+<p><b>Model</b> — A program that learns patterns from past examples.</p>
+<p><b>Inference</b> — Using that model to make a new prediction.</p>
+<p><b>Deployment</b> — Putting a version of your program or model into use.</p>
+<p><b>Monitoring</b> — Checking that it still works and helps people.</p>
+<p><b>Rollback</b> — Putting the previous working version back.</p>
+<p><b>Precision</b> — Of the engines we flagged, how many actually failed within 30 cycles?</p>
+<p><b>Recall</b> — Of the engines that failed within 30 cycles, how many did we flag?</p>
+<p><b>MLOps</b> — The work of putting a model into use, checking it and fixing problems over time.</p>
+</details></section></div></main>
+<footer class="wrap spread"><span>FleetWatch &nbsp; / &nbsp; Interview practice</span><span>Simulated engine data</span></footer>
+<script>
+const $ = id => document.getElementById(id);
+const tasks=[
+["Try the 16-engine example","Open Start here. Click each cutoff. Notice which engines move onto the list. Try the 16-score practice DAG in the Airflow tab.","Explain why changing one number can give the team too much work."],
+["Read one engine’s history","Download the NASA file below. Use Pandas, a Python tool for reading tables. The first two columns tell you which engine you’re looking at and which cycle it’s on.","Find the last cycle of one engine. Mark the 30 cycles just before it failed."],
+["Teach Python to spot a problem","A model is a program that learns from examples. Use a simple model called logistic regression from the scikit-learn library. Give it the sensor readings. Ask if the engine will fail in the next 30 cycles.","Train on the train files and reserve the test files for evaluation. To tune a cutoff, hold out validation engines from the training data first."],
+["Save the model","Use MLflow, a tool that keeps different versions of a model. Save your model and record the cutoff you chose alongside its version.","Load the saved model and check that it gives the same score for the same readings."],
+["Let another program ask for a score","Use FastAPI to give your app a web address for predictions. Send readings for one engine. Have the app reply with its score, the model version and whether it needs a check.","Send the same readings twice. You should get the same answer."],
+["Run the steps in Airflow","Follow the Airflow tab. Start with the made-up scores. Then save scores from your own model for the 16 engines you chose to try different cutoffs.","Open the last task and find the number of engines on each list."],
+["Save the results and show them","Use PostgreSQL, a database, to keep the engine ID, cycle, score, cutoff and rule version. Start with a plain table. If there’s time, use React to make a web page for the team.","Run the same batch twice. Each engine and cycle should appear only once for each version of the rule."],
+["Practice what happens when things break","In Airflow, try the temporary problem first. Then try bad_score. The first one should recover. The second should stop.","Explain why waiting helps with a slow file but won’t fix a wrong number."],
+["See what the model missed","Keep the cutoff fixed. Use the held-out test files. Make predictions before checking the answers. Count false alarms and missed problems. Write down how many predictions you checked.","Show one prediction and the actual outcome. If an answer isn’t known yet, mark it as unknown."],
+["Practice your interview","Open the Interview tab. Give a short demo. Show a list, the problem Airflow caught and how you’d fix it. Bring one story from work about a mistake you helped your team fix.","Describe the whole project without reading your notes."]
+];
+let checked=[];
+try {const prior=JSON.parse(localStorage.getItem("fw-plan-simple")||"[]"); if(Array.isArray(prior))checked=prior.filter(i=>Number.isInteger(i)&&i>=0&&i<10)}catch{}
+function progress(){
+$("count").textContent=checked.length+" of 10 complete";
+$("progress").innerHTML=tasks.map((_,i)=>'<i class="'+(checked.includes(i)?"done":"")+'"></i>').join("");
+}
+tasks.forEach(([title,instruction,test],i)=>{
+const div=document.createElement("div");div.className="day";
+div.innerHTML='<details '+(i===0?'open':'')+'><summary><span class="number">'+String(i+1).padStart(2,"0")+'</span>'+title+'</summary><div class="instructions"><p>'+instruction+'</p><p><b>Try this</b> &nbsp; '+test+'</p></div></details><label><input type="checkbox" aria-label="Completed evening '+(i+1)+'"></label>';
+const tick=div.querySelector("input");tick.checked=checked.includes(i);
+tick.onchange=()=>{checked=checked.filter(x=>x!==i);if(tick.checked)checked.push(i);progress();try{localStorage.setItem("fw-plan-simple",JSON.stringify(checked))}catch{$("save").textContent="Progress is available for this session only."}};
+$(i<5?"week1":"week2").append(div);
+});progress();
+
+
+const scores=[.12,.77,.21,.39,.86,.03,.56,.17,.63,.08,.94,.28,.32,.48,.05,.25];
+function choose(cut){
+const ids=scores.map((value,i)=>({id:"E"+String(i+1).padStart(2,"0"),value})).filter(e=>e.value>=cut/100).sort((a,b)=>b.value-a.value);
+$("countEngines").textContent=ids.length+" engines on the list · 4 spots available";
+$("queue").innerHTML=Array.from({length:Math.max(4,ids.length)},(_,i)=>ids[i]?'<div class="slot '+(i>=4?'extra':'')+'">'+ids[i].id+'<br><span class="mono">'+ids[i].value.toFixed(2)+'</span></div>':'<div class="slot empty">Open<br>spot</div>').join("");
+$("meaning").textContent=({70:"Three engines need a check. The team has one spot left.",30:"Eight engines need a check. Four would have to wait. Would you use this new rule?",60:"The team can finish all four checks. Now you need to find out if the rule missed any problems."})[cut];
+document.querySelectorAll("[data-cut]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.cut===cut)));
+}
+document.querySelectorAll("[data-cut]").forEach(b=>b.onclick=()=>choose(+b.dataset.cut));choose(70);
+const cards=[
+["The project","What are you building?","Who would use it?","I’m building a tool that helps a maintenance team decide which engines to check first. It looks at sensor readings and makes a short list.","Show one engine and point to its score."],
+["Airflow","Why use Airflow?","Could a Python script do this?","Yes. A script is enough for one small run. I chose Airflow so I can see which step failed, try that step again and keep track of earlier runs.","Open the task that checks for bad scores."],
+["The order of jobs","What is a DAG?","Can two jobs run at the same time?","It’s a plan for running jobs in order. I check the data first. Then I can make both lists at once. I need both lists before I can compare them.","Draw one line splitting into two and coming back together."],
+["Handling mistakes","When should Airflow try again?","What if a score is 1.5?","A slow file might be ready on the next try. A score outside the allowed range needs a fix. I stop the job so nobody acts on bad information.","Show the temporary and bad_score examples."],
+["Making predictions","Does Airflow answer every request?","What if Airflow stops working?","FastAPI answers requests using a model that’s already loaded. Airflow handles jobs that can run separately. If Airflow stops, the app can still use its loaded model, but the latest checks may be missing.","Show the time of the most recent successful check."],
+["Saving versions","What does MLflow do?","Why save the cutoff too?","MLflow keeps track of which model I used. I also save the rule that turns a score into an alert. The same model can produce a much longer list if I lower the cutoff.","Show the same engine under two different rules."],
+["Checking results","What do you watch after launch?","What if you don’t know the answers yet?","I check how fast the app responds, how many readings look wrong and how many alerts it creates. Later, I compare predictions with what actually happened.","Separate what you know today from what you learn later."],
+["Too many alerts","Would you use the rule that caught every failure?","What did it cost?","In the practice example, it caught one more failure but added five checks. The team only has four spots total. I’d ask the planner how to handle urgent cases before changing the rule.","Show the eight-engine list and the four available spots."],
+["Recovery","How would you fix a bad change?","How do you know it’s fixed?","I’d put the old model and rule back. Then I’d run the same readings through the app and check that I got the original list. I’d also review any alerts that already went out.","Compare engine IDs, not just the number of alerts."],
+["Testing","Why keep some engines separate?","Why not mix all the rows together?","Readings from one engine can look almost identical from one cycle to the next. I want to see how the program does on engines it has never seen.","Show that no engine appears in two groups."],
+["Running twice","What if a job runs twice?","Could the team get two alerts?","I give each reading an ID and save which rule checked it. When the same job runs again, I reuse the result. I also check whether an alert already went out.","Show the table before and after a second run."],
+["Leading a team","How would you split the work?","What would you build first?","First I’d ask the planner what makes an alert useful. Then one person can work on the data, another on the app and another on the display. I’d get one example working from start to finish early.","Add a real example of a time you helped a teammate."]
+];
+let index=0,timer=null,seconds=60;
+function stopTimer(){clearInterval(timer);timer=null;seconds=60;$("timer").textContent="01:00";$("start").textContent="Start timer"}
+$("start").onclick=()=>{
+if(timer!==null){stopTimer();return}
+const end=Date.now()+60000;$("start").textContent="Reset timer";$("timer").textContent="01:00";
+timer=setInterval(()=>{seconds=Math.max(0,Math.ceil((end-Date.now())/1000));$("timer").textContent=seconds===60?"01:00":"00:"+String(seconds).padStart(2,"0");if(!seconds){clearInterval(timer);timer=null;$("start").textContent="Try again"}},250)
+};
+cards.forEach((c,i)=>$("jump").add(new Option((i+1)+" / "+cards.length+"   ·   "+c[0],i)));
+function showCard(i){
+stopTimer();index=(i+cards.length)%cards.length;$("jump").value=index;
+const [topic,q,f,a,proof]=cards[index];$("question").textContent=q;$("follow").textContent="They may also ask · "+f;
+$("answer").hidden=true;$("answer").innerHTML="<h3>Example answer</h3><p>"+a+"</p><h3>What to show</h3><p>"+proof+"</p>";
+$("reveal").textContent="Show example";$("reveal").setAttribute("aria-expanded","false");
+}
+$("reveal").onclick=()=>{$("answer").hidden=!$("answer").hidden;$("reveal").textContent=$("answer").hidden?"Show example":"Hide example";$("reveal").setAttribute("aria-expanded",String(!$("answer").hidden))};
+$("jump").onchange=()=>showCard(+$("jump").value);$("next").onclick=()=>showCard(index+1);$("prev").onclick=()=>showCard(index-1);showCard(0);
+document.querySelectorAll("[data-page]").forEach(button=>button.onclick=()=>{
+const page=button.dataset.page;
+document.querySelectorAll("section").forEach(section=>section.hidden=section.id!==page);
+document.querySelectorAll("nav button").forEach(b=>{if(b.dataset.page===page)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+stopTimer();window.scrollTo(0,0);
+});
+</script></body></html>

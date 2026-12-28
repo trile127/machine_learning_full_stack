@@ -1,0 +1,16 @@
+**
+!pyproject.toml
+!uv.lock
+!dags/
+!dags/*.py
+!fleetwatch/
+!fleetwatch/*.py
+!tests/
+!tests/*.py
+!deploy/
+!deploy/Dockerfile
+!deploy/serve.py
+**/__pycache__/
+**/*.pyc
+deploy/.secrets/
+.env

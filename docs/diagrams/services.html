@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How FleetWatch services connect | FleetWatch</title>
+<style>body{margin:0;background:#f5f5f5;display:grid;align-items:center;min-height:100vh}.frame{width:min(100vw,1280px);margin:auto}.diagram-container{overflow-x:auto}svg{display:block;width:100%;min-width:960px}@media print{svg{min-width:0}}</style>
+</head>
+<body>
+<main class="frame"><div class="diagram-container">
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="services-title services-desc">
+<title id="services-title">How FleetWatch services connect</title>
+<desc id="services-desc">You start a run in Airflow, Python tasks process the engine readings, and MLflow stores models and scores for review.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#4f5d75"/></marker>
+<marker id="web" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#2e5aa8"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#f5f5f5" stroke="none" stroke-width="1.6"/>
+<text x="40" y="42" font-family="Geist Mono, Consolas, monospace" font-size="16" font-weight="600" fill="#bf4520" text-anchor="start">FLEETWATCH    /    01    SYSTEM ARCHITECTURE</text>
+<text x="40" y="92" font-family="Instrument Serif, Georgia, serif" font-size="42" font-weight="400" fill="#2d3142" text-anchor="start">How FleetWatch services connect</text>
+<text x="1240" y="84" font-family="Geist Mono, Consolas, monospace" font-size="16" font-weight="500" fill="#4f5d75" text-anchor="end">DOCKER COMPOSE</text>
+<rect x="40" y="112" width="1200" height="1" rx="0" fill="#bfc0c0" stroke="none" stroke-width="1.6"/>
+<path d="M160 276 V360" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M160 448 V532" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M464 276 V360" fill="none" stroke="#2e5aa8" stroke-width="2" marker-end="url(#web)"/>
+<path d="M464 188 V148 Q464 140 472 140 H1232 Q1240 140 1240 148 V396 Q1240 404 1232 404 H1192" fill="none" stroke="#2e5aa8" stroke-width="2" marker-end="url(#web)"/>
+<path d="M464 448 V500 Q464 508 456 508 H248 Q240 508 240 516 V532" fill="none" stroke="#4f5d75" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M320 576 H432" fill="none" stroke="#4f5d75" stroke-width="2" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<path d="M552 532 V500 Q552 492 560 492 H760 Q768 492 768 484 V448" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M648 404 H584" fill="none" stroke="#2e5aa8" stroke-width="2" marker-end="url(#web)"/>
+<path d="M728 276 V360" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M808 360 V312 Q808 304 816 304 H1064 Q1072 304 1072 296 V276" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M888 404 H952" fill="none" stroke="#2e5aa8" stroke-width="2" marker-start="url(#web)" marker-end="url(#web)"/>
+<path d="M1032 448 V484 Q1032 492 1024 492 H856 Q848 492 848 500 V532" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M1112 448 V532" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="476" y="304" width="108" height="24" rx="0" fill="#f5f5f5" stroke="none" stroke-width="1.6"/>
+<text x="530" y="321" font-family="Geist Mono, Consolas, monospace" font-size="15" font-weight="500" fill="#2e5aa8" text-anchor="middle">START RUN</text>
+<rect x="850" y="148" width="132" height="24" rx="0" fill="#f5f5f5" stroke="none" stroke-width="1.6"/>
+<text x="916" y="165" font-family="Geist Mono, Consolas, monospace" font-size="15" font-weight="500" fill="#2e5aa8" text-anchor="middle">READ RESULTS</text>
+<rect x="580" y="370" width="72" height="24" rx="0" fill="#f5f5f5" stroke="none" stroke-width="1.6"/>
+<text x="616" y="387" font-family="Geist Mono, Consolas, monospace" font-size="15" font-weight="500" fill="#2e5aa8" text-anchor="middle">STATUS</text>
+<rect x="884" y="370" width="72" height="24" rx="0" fill="#f5f5f5" stroke="none" stroke-width="1.6"/>
+<text x="920" y="387" font-family="Geist Mono, Consolas, monospace" font-size="15" font-weight="500" fill="#2e5aa8" text-anchor="middle">MODELS</text>
+<rect x="600" y="458" width="120" height="24" rx="0" fill="#f5f5f5" stroke="none" stroke-width="1.6"/>
+<text x="660" y="475" font-family="Geist Mono, Consolas, monospace" font-size="15" font-weight="500" fill="#4f5d75" text-anchor="middle">START TASKS</text>
+<rect x="40" y="188" width="240" height="88" rx="8" fill="#ececec" stroke="#bfc0c0" stroke-width="1.6"/>
+<text x="160" y="228" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#2d3142" text-anchor="middle">DAG files</text>
+<text x="160" y="255" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#4f5d75" text-anchor="middle">Workflow definitions</text>
+<rect x="344" y="188" width="240" height="88" rx="40" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.6"/>
+<text x="464" y="228" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#2d3142" text-anchor="middle">You</text>
+<text x="464" y="255" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#4f5d75" text-anchor="middle">Web browser</text>
+<rect x="648" y="188" width="240" height="88" rx="8" fill="#ececec" stroke="#bfc0c0" stroke-width="1.6"/>
+<text x="768" y="228" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#2d3142" text-anchor="middle">C-MAPSS files</text>
+<text x="768" y="255" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#4f5d75" text-anchor="middle">Engine readings</text>
+<rect x="952" y="188" width="240" height="88" rx="8" fill="#ececec" stroke="#bfc0c0" stroke-width="1.6"/>
+<text x="1072" y="228" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#2d3142" text-anchor="middle">Local results</text>
+<text x="1072" y="255" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#4f5d75" text-anchor="middle">Reports and predictions</text>
+<rect x="40" y="360" width="240" height="88" rx="8" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.6"/>
+<text x="160" y="400" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#2d3142" text-anchor="middle">DAG processor</text>
+<text x="160" y="427" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#4f5d75" text-anchor="middle">Reads the workflow</text>
+<rect x="344" y="360" width="240" height="88" rx="8" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.6"/>
+<text x="464" y="400" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#2d3142" text-anchor="middle">Airflow web API</text>
+<text x="464" y="427" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#4f5d75" text-anchor="middle">Dashboard · 8080</text>
+<rect x="648" y="360" width="240" height="88" rx="8" fill="#f5e7e2" stroke="#bf4520" stroke-width="2.6"/>
+<text x="768" y="400" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#bf4520" text-anchor="middle">Python tasks</text>
+<text x="768" y="427" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#4f5d75" text-anchor="middle">Train, test and compare</text>
+<rect x="952" y="360" width="240" height="88" rx="8" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.6"/>
+<text x="1072" y="400" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#2d3142" text-anchor="middle">MLflow</text>
+<text x="1072" y="427" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#4f5d75" text-anchor="middle">Scores and models · 5001</text>
+<rect x="80" y="532" width="240" height="88" rx="8" fill="#ececec" stroke="#bfc0c0" stroke-width="1.6"/>
+<text x="200" y="572" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#2d3142" text-anchor="middle">Airflow database</text>
+<text x="200" y="599" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#4f5d75" text-anchor="middle">Runs and task states</text>
+<rect x="432" y="532" width="240" height="88" rx="8" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.6"/>
+<text x="552" y="572" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#2d3142" text-anchor="middle">Airflow scheduler</text>
+<text x="552" y="599" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#4f5d75" text-anchor="middle">LocalExecutor</text>
+<rect x="736" y="532" width="224" height="88" rx="8" fill="#ececec" stroke="#bfc0c0" stroke-width="1.6"/>
+<text x="848" y="572" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#2d3142" text-anchor="middle">MLflow database</text>
+<text x="848" y="599" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#4f5d75" text-anchor="middle">Metrics and versions</text>
+<rect x="992" y="532" width="240" height="88" rx="8" fill="#ececec" stroke="#bfc0c0" stroke-width="1.6"/>
+<text x="1112" y="572" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#2d3142" text-anchor="middle">Saved files</text>
+<text x="1112" y="599" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#4f5d75" text-anchor="middle">Models and reports</text>
+<rect x="40" y="656" width="1200" height="1" rx="0" fill="#bfc0c0" stroke="none" stroke-width="1.6"/>
+<text x="40" y="696" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#4f5d75" text-anchor="start">Blue arrows show web requests. Two arrowheads mean data moves in both directions.</text>
+</svg>
+</div></main>
+</body>
+</html>

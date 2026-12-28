@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Airflow compares five models | FleetWatch</title>
+<style>body{margin:0;background:#f5f5f5;display:grid;align-items:center;min-height:100vh}.frame{width:min(100vw,1280px);margin:auto}.diagram-container{overflow-x:auto}svg{display:block;width:100%;min-width:960px}@media print{svg{min-width:0}}</style>
+</head>
+<body>
+<main class="frame"><div class="diagram-container">
+<svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="training-title training-desc">
+<title id="training-title">How Airflow compares five models</title>
+<desc id="training-desc">Airflow prepares one experiment, runs a training and testing pair for each selected model, then compares their results.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#4f5d75"/></marker>
+<marker id="web" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="9" refY="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#2e5aa8"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#f5f5f5" stroke="none" stroke-width="1.6"/>
+<text x="40" y="42" font-family="Geist Mono, Consolas, monospace" font-size="16" font-weight="600" fill="#bf4520" text-anchor="start">FLEETWATCH    /    02    TRAINING WORKFLOW</text>
+<text x="40" y="92" font-family="Instrument Serif, Georgia, serif" font-size="42" font-weight="400" fill="#2d3142" text-anchor="start">How Airflow compares five models</text>
+<text x="1240" y="84" font-family="Geist Mono, Consolas, monospace" font-size="16" font-weight="500" fill="#4f5d75" text-anchor="end">12 TASKS   /   5 MODELS</text>
+<rect x="40" y="112" width="1200" height="1" rx="0" fill="#bfc0c0" stroke="none" stroke-width="1.6"/>
+<text x="148" y="162" font-family="Geist Mono, Consolas, monospace" font-size="17" font-weight="600" fill="#4f5d75" text-anchor="middle">01   PREPARE</text>
+<text x="468" y="162" font-family="Geist Mono, Consolas, monospace" font-size="17" font-weight="600" fill="#4f5d75" text-anchor="middle">02   TRAIN</text>
+<text x="812" y="162" font-family="Geist Mono, Consolas, monospace" font-size="17" font-weight="600" fill="#4f5d75" text-anchor="middle">03   TEST</text>
+<text x="1132" y="162" font-family="Geist Mono, Consolas, monospace" font-size="17" font-weight="600" fill="#4f5d75" text-anchor="middle">04   COMPARE</text>
+<path d="M240 368 H252 Q260 368 260 360 V232 Q260 224 268 224 H332" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M604 224 H676" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M948 224 H1012 Q1020 224 1020 232 V360 Q1020 368 1028 368 H1040" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="332" y="192" width="272" height="64" rx="8" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.6"/>
+<text x="468" y="231" font-family="Geist Mono, Consolas, monospace" font-size="22" font-weight="500" fill="#2d3142" text-anchor="middle">train_FD001</text>
+<rect x="676" y="192" width="272" height="64" rx="8" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.6"/>
+<text x="812" y="231" font-family="Geist Mono, Consolas, monospace" font-size="22" font-weight="500" fill="#2d3142" text-anchor="middle">test_FD001</text>
+<path d="M240 392 H272 Q280 392 280 384 V328 Q280 320 288 320 H332" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M604 320 H676" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M948 320 H992 Q1000 320 1000 328 V384 Q1000 392 1008 392 H1040" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="332" y="288" width="272" height="64" rx="8" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.6"/>
+<text x="468" y="327" font-family="Geist Mono, Consolas, monospace" font-size="22" font-weight="500" fill="#2d3142" text-anchor="middle">train_FD002</text>
+<rect x="676" y="288" width="272" height="64" rx="8" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.6"/>
+<text x="812" y="327" font-family="Geist Mono, Consolas, monospace" font-size="22" font-weight="500" fill="#2d3142" text-anchor="middle">test_FD002</text>
+<path d="M240 416 H332" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M604 416 H676" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M948 416 H1040" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="332" y="384" width="272" height="64" rx="8" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.6"/>
+<text x="468" y="423" font-family="Geist Mono, Consolas, monospace" font-size="22" font-weight="500" fill="#2d3142" text-anchor="middle">train_FD003</text>
+<rect x="676" y="384" width="272" height="64" rx="8" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.6"/>
+<text x="812" y="423" font-family="Geist Mono, Consolas, monospace" font-size="22" font-weight="500" fill="#2d3142" text-anchor="middle">test_FD003</text>
+<path d="M240 440 H272 Q280 440 280 448 V504 Q280 512 288 512 H332" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M604 512 H676" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M948 512 H992 Q1000 512 1000 504 V448 Q1000 440 1008 440 H1040" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="332" y="480" width="272" height="64" rx="8" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.6"/>
+<text x="468" y="519" font-family="Geist Mono, Consolas, monospace" font-size="22" font-weight="500" fill="#2d3142" text-anchor="middle">train_FD004</text>
+<rect x="676" y="480" width="272" height="64" rx="8" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1.6"/>
+<text x="812" y="519" font-family="Geist Mono, Consolas, monospace" font-size="22" font-weight="500" fill="#2d3142" text-anchor="middle">test_FD004</text>
+<path d="M240 464 H252 Q260 464 260 472 V600 Q260 608 268 608 H332" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M604 608 H676" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M948 608 H1012 Q1020 608 1020 600 V472 Q1020 464 1028 464 H1040" fill="none" stroke="#4f5d75" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="332" y="576" width="272" height="64" rx="8" fill="#ececec" stroke="#4f5d75" stroke-width="1.6"/>
+<text x="468" y="615" font-family="Geist Mono, Consolas, monospace" font-size="22" font-weight="500" fill="#2d3142" text-anchor="middle">train_combined</text>
+<rect x="676" y="576" width="272" height="64" rx="8" fill="#ececec" stroke="#4f5d75" stroke-width="1.6"/>
+<text x="812" y="615" font-family="Geist Mono, Consolas, monospace" font-size="22" font-weight="500" fill="#2d3142" text-anchor="middle">test_combined</text>
+<rect x="56" y="344" width="184" height="144" rx="8" fill="#2d3142" stroke="#2d3142" stroke-width="2"/>
+<text x="148" y="392" font-family="Geist Mono, Consolas, monospace" font-size="24" font-weight="600" fill="#f5f5f5" text-anchor="middle">prepare</text>
+<text x="148" y="428" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#f5f5f5" text-anchor="middle">Open the</text>
+<text x="148" y="452" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#f5f5f5" text-anchor="middle">experiment</text>
+<rect x="1040" y="344" width="184" height="144" rx="8" fill="#f5e7e2" stroke="#bf4520" stroke-width="2"/>
+<text x="1132" y="392" font-family="Geist Mono, Consolas, monospace" font-size="24" font-weight="600" fill="#bf4520" text-anchor="middle">compare</text>
+<text x="1132" y="428" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#2d3142" text-anchor="middle">Rank the</text>
+<text x="1132" y="452" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="19" font-weight="400" fill="#2d3142" text-anchor="middle">models</text>
+<rect x="40" y="656" width="1200" height="1" rx="0" fill="#bfc0c0" stroke="none" stroke-width="1.6"/>
+<text x="40" y="696" font-family="Geist, Segoe UI, Arial, sans-serif" font-size="20" font-weight="400" fill="#4f5d75" text-anchor="start">Each test uses all four datasets. Airflow skips the branches you leave out.</text>
+</svg>
+</div></main>
+</body>
+</html>
